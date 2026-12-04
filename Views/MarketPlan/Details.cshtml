@@ -1,0 +1,21 @@
+@model MarketPlan
+@{ ViewData["Title"] = "Plan details"; var us = CultureInfo.GetCultureInfo("en-US"); }
+<div class="page-head split"><div><a asp-action="Index">← Saved plans</a><h1>@Model.Name</h1><p>@Model.Market · @Model.MarketDate.ToString("dddd, MMMM d, yyyy")</p></div><a class="button" asp-action="Edit" asp-route-id="@Model.Id">Edit plan</a></div>
+<div class="grid"><section class="panel padded"><span class="kicker">@Model.Stall</span><h2>@Model.Offer</h2>
+<dl><div><dt>Expected units</dt><dd>@Model.Units</dd></div><div><dt>Price per unit</dt><dd>@((Model.PriceCents/100m).ToString("C",us))</dd></div>
+<div><dt>Cost per unit</dt><dd>@((Model.CostCents/100m).ToString("C",us))</dd></div><div><dt>Estimated gross profit</dt><dd><b>@Model.GrossProfit.ToString("C",us)</b></dd></div></dl>
+<p class="hint">Estimate before fees and overhead, assuming all expected units sell.</p>
+<h3>Preorder target</h3>
+@if (Model.UnitsToCoverBatchCost is int target)
+{
+    <p>Preparing @Model.Units units costs <strong>@Model.BatchCost.ToString("C", us)</strong>.
+    Sales needed to cover that batch cost: <strong>@target of @Model.Units units</strong>.</p>
+}
+else
+{
+    <p>Even selling all @Model.Units units at this price would leave part of the @Model.BatchCost.ToString("C", us) batch cost uncovered.</p>
+}
+</section>
+<section class="panel padded"><h2>Forecast used</h2><p>@Model.Weather</p><p class="hint">@Model.Source · Issued @Markets.IssuedAt(Model.Issued)</p>
+<h3>Prep notes</h3><p class="notes">@(string.IsNullOrWhiteSpace(Model.Notes) ? "No notes saved." : Model.Notes)</p></section></div>
+<div class="actions"><a asp-action="Delete" asp-route-id="@Model.Id" class="danger-link">Delete plan</a></div>

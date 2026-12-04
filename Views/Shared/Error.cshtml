@@ -1,0 +1,3 @@
+@model ErrorViewModel
+@{ ViewData["Title"] = "Request failed"; }
+<h1>Couldn’t complete the request</h1><p>Try opening the planner again. Request ID <code>@Model.RequestId</code></p><a asp-controller="Home" asp-action="Index">Back to the planner</a>

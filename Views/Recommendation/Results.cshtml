@@ -1,0 +1,47 @@
+@model RecommendationViewModel
+@{
+    ViewData["Title"] = "Recommendation";
+    var archived = Model.Forecast.Source == "NOAA archive";
+}
+<div class="page-head">
+    <a asp-action="Index">Change market or stall</a>
+    <h1>@Model.Market.Name</h1>
+    <p>@Model.Stall</p>
+</div>
+@if (Model.LiveUnavailable) { <p class="notice" role="status">Showing a saved NOAA forecast issued @Markets.IssuedAt(Model.Forecast.Issued). A live update could not be retrieved.</p> }
+@if (ViewData["DateNotice"] is string notice) { <p class="notice" role="status">@notice</p> }
+<form method="get" asp-action="Results" class="date-picker">
+    <input type="hidden" name="marketId" value="@Model.Market.Id" />
+    <input type="hidden" name="stall" value="@Model.Stall" />
+    <input type="hidden" name="archive" value="@(archived ? "true" : "false")" />
+    <div><label for="day">Market day</label>
+        <select id="day" name="day">
+            @foreach (var day in Model.Forecast.Days)
+            {
+                <option value="@day.Date.ToString("yyyy-MM-dd")" selected="@(day.Date == Model.Day.Date)">@day.Date.ToString("ddd, MMM d, yyyy")</option>
+            }
+        </select>
+    </div>
+    <button type="submit" class="button secondary">Show day</button>
+</form>
+<section class="panel padded recommendation">
+    <div class="section-label">Suggested offer for @Model.Day.Date.ToString("MMM d")</div>
+    <h2>@Model.Offer</h2>
+    <p>@Model.Reason</p>
+    <form asp-controller="MarketPlan" asp-action="Create" method="get">
+        <input type="hidden" name="ticket" value="@Model.Ticket" />
+        <button class="button" type="submit">Create plan</button>
+    </form>
+</section>
+<section class="reading forecast">
+    <h2>Forecast</h2>
+    <p><strong>@Model.Day.HighF°F</strong> · @Model.Day.Conditions</p>
+    <p>Chance of rain: @Model.Day.RainLabel · Wind: @(Model.Day.Wind ?? "Unreported")</p>
+    <p class="hint"><a href="@Model.Forecast.SourceUrl" rel="noreferrer">@Model.Forecast.Source</a> · Issued @Markets.IssuedAt(Model.Forecast.Issued)</p>
+    @if (Model.LiveUnavailable)
+    {
+        <a asp-action="Results" asp-route-marketId="@Model.Market.Id" asp-route-stall="@Model.Stall" asp-route-day="@Model.Day.Date.ToString("yyyy-MM-dd")" asp-route-archive="false">Retry live forecast</a>
+        <span aria-hidden="true"> · </span>
+    }
+    <a asp-action="Results" asp-route-marketId="@Model.Market.Id" asp-route-stall="@Model.Stall" asp-route-archive="@(!archived)">@(archived ? "Check live forecast" : "View forecast archive")</a>
+</section>

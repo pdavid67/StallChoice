@@ -1,0 +1,114 @@
+{
+  "morgantown": {
+    "source": "Saved NOAA forecast",
+    "issued": "2026-12-03T13:21:00-05:00",
+    "sourceUrl": "https://forecast.weather.gov/MapClick.php?lat=39.63&lon=-79.96",
+    "days": [
+      {
+        "date": "2026-12-04",
+        "highF": 62,
+        "precipitation": 100,
+        "wind": "Calm, then S 5–7 mph",
+        "conditions": "Afternoon rain"
+      },
+      {
+        "date": "2026-12-05",
+        "highF": 64,
+        "precipitation": 50,
+        "wind": "SW 5–9 mph",
+        "conditions": "Mostly cloudy with a chance of rain"
+      },
+      {
+        "date": "2026-12-06",
+        "highF": 65,
+        "precipitation": 80,
+        "wind": null,
+        "conditions": "Afternoon rain"
+      },
+      {
+        "date": "2026-12-07",
+        "highF": 60,
+        "precipitation": 60,
+        "wind": null,
+        "conditions": "Rain likely early"
+      },
+      {
+        "date": "2026-12-08",
+        "highF": 48,
+        "precipitation": null,
+        "wind": null,
+        "conditions": "Mostly sunny"
+      },
+      {
+        "date": "2026-12-09",
+        "highF": 50,
+        "precipitation": null,
+        "wind": null,
+        "conditions": "Partly sunny"
+      },
+      {
+        "date": "2026-12-10",
+        "highF": 49,
+        "precipitation": 50,
+        "wind": null,
+        "conditions": "Mostly cloudy with a chance of rain"
+      }
+    ]
+  },
+  "college-park": {
+    "source": "Saved NOAA forecast",
+    "issued": "2026-12-03T21:53:00-05:00",
+    "sourceUrl": "https://forecast.weather.gov/MapClick.php?FcstType=text&TextType=1&lat=38.9951&lg=english&lon=-76.9264&unit=0",
+    "days": [
+      {
+        "date": "2026-12-04",
+        "highF": 60,
+        "precipitation": 30,
+        "wind": "Calm, then SE 6 mph",
+        "conditions": "Morning fog, chance of afternoon rain"
+      },
+      {
+        "date": "2026-12-05",
+        "highF": 71,
+        "precipitation": 30,
+        "wind": "Calm, then W 5–9 mph",
+        "conditions": "Slightly rainy early, then partly sunny"
+      },
+      {
+        "date": "2026-12-06",
+        "highF": 62,
+        "precipitation": null,
+        "wind": null,
+        "conditions": "Mostly cloudy"
+      },
+      {
+        "date": "2026-12-07",
+        "highF": 71,
+        "precipitation": 40,
+        "wind": null,
+        "conditions": "Mostly cloudy with a chance of rain"
+      },
+      {
+        "date": "2026-12-08",
+        "highF": 53,
+        "precipitation": null,
+        "wind": null,
+        "conditions": "Sunny"
+      },
+      {
+        "date": "2026-12-09",
+        "highF": 55,
+        "precipitation": 20,
+        "wind": null,
+        "conditions": "Partly sunny with a slight chance of rain"
+      },
+      {
+        "date": "2026-12-10",
+        "highF": 55,
+        "precipitation": 60,
+        "wind": null,
+        "conditions": "Rain likely"
+      }
+    ]
+  }
+}

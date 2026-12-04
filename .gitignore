@@ -1,0 +1,8 @@
+.vs/
+bin/
+obj/
+App_Data/
+*.user
+*.suo
+*.pubxml.user
+~$*.docx

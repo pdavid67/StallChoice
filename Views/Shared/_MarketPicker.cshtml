@@ -1,0 +1,18 @@
+@model MarketSelection
+<div class="page-head">
+    <h1>What should I sell?</h1>
+    <p>Choose a market and stall to get a product idea based on the NOAA forecast.</p>
+</div>
+<form asp-controller="Recommendation" asp-action="Results" method="post" class="panel form-panel">
+    <div asp-validation-summary="All" class="validation"></div>
+    <label asp-for="MarketId"></label>
+    <select asp-for="MarketId">
+        @foreach (var market in Markets.All) { <option value="@market.Id">@market.Name</option> }
+    </select>
+    <label asp-for="Stall"></label>
+    <select asp-for="Stall">
+        @foreach (var stall in Markets.Stalls) { <option value="@stall">@stall</option> }
+    </select>
+    <label class="check"><input asp-for="Archive" /> Use an archived forecast</label>
+    <button class="button" type="submit">Get recommendation</button>
+</form>

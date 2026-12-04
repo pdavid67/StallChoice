@@ -1,0 +1,11 @@
+@model PlanForm
+@{ ViewData["Title"] = "Create market plan"; }
+<div class="page-head"><h1>Create market plan</h1><p>Give the plan a name and enter your own price, cost and expected sales.</p></div>
+<form asp-action="Create" method="post" class="panel form-panel wide">
+    <partial name="_PlanFields" model="Model" />
+    <div class="actions"><button class="button" type="submit">Save plan</button><a asp-action="Index">Cancel</a></div>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/estimate.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,20 @@
+@model PlanListViewModel
+@{ ViewData["Title"] = "Saved plans"; }
+<div class="page-head split"><div><h1>Saved market plans</h1><p>Find a plan, review its forecast, or adjust your sales estimates.</p></div>
+<a class="button" asp-controller="Recommendation" asp-action="Index">Create a market plan</a></div>
+<form method="get" asp-action="Index" class="panel filters">
+<div><label for="search">Search plans</label><input type="search" id="search" name="search" value="@Model.Search" placeholder="Name, market, offer, notes or YYYY-MM-DD" /></div>
+<div><label for="stall">Stall type</label><select id="stall" name="stall"><option value="">All stalls</option>@foreach (var s in Markets.Stalls) { <option value="@s" selected="@(Model.Stall == s)">@s</option> }</select></div>
+<button class="button" type="submit">Search</button><a asp-action="Index">Clear</a></form>
+@if (Model.Plans.Count == 0)
+{
+    var filtered = !string.IsNullOrWhiteSpace(Model.Search) || !string.IsNullOrWhiteSpace(Model.Stall);
+    <section class="empty"><h2>@(filtered ? "No matching plans" : "Your plans will appear here")</h2><p>@(filtered ? "Try another search or clear the filters." : "Choose a market forecast to save your first offer and sales estimate.")</p></section>
+}
+else
+{
+    <div class="table-scroll"><table><caption>@Model.Plans.Count saved @(Model.Plans.Count == 1 ? "plan" : "plans")</caption><thead><tr><th>Plan</th><th>Market day</th><th>Offer</th><th>Estimated gross profit</th></tr></thead>
+    <tbody>@foreach (var p in Model.Plans) {
+        <tr><td><a asp-action="Details" asp-route-id="@p.Id">@p.Name</a><small>@p.Market</small></td><td>@p.MarketDate.ToString("MMM d, yyyy")<small>@p.Source</small></td><td>@p.Offer<small>@p.Stall</small></td><td>@p.GrossProfit.ToString("C", CultureInfo.GetCultureInfo("en-US"))</td></tr>
+    }</tbody></table></div>
+}

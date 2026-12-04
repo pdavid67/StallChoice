@@ -1,0 +1,16 @@
+@model PlanForm
+@{
+    var o = Model.Origin!;
+}
+<div class="context"><strong>@o.Market · @o.Date.ToString("MMM d, yyyy")</strong><small>@o.Stall · @o.Source · @o.Weather</small></div>
+<div asp-validation-summary="All" class="validation"></div>
+<input type="hidden" asp-for="Revision" /><input type="hidden" asp-for="Ticket" />
+<label asp-for="Name"></label><input asp-for="Name" maxlength="80" required placeholder="e.g. Riverfront bakery" />
+<label asp-for="Offer"></label><input asp-for="Offer" maxlength="140" required />
+<div class="numbers">
+    <div><label asp-for="Units"></label><input asp-for="Units" type="number" min="1" max="10000" step="1" required /></div>
+    <div><label asp-for="Price"></label><input asp-for="Price" type="number" min="0" max="10000" step="0.01" required /></div>
+    <div><label asp-for="Cost"></label><input asp-for="Cost" type="number" min="0" max="10000" step="0.01" required /></div>
+</div>
+<div class="estimate"><div><b>Estimated gross profit</b><small>Assumes all expected units sell. Excludes fees and overhead.</small></div><output id="profit" aria-live="polite">—</output></div>
+<label asp-for="Notes">Prep notes (optional)</label><textarea asp-for="Notes" rows="3" maxlength="1000"></textarea>

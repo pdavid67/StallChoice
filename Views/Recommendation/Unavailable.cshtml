@@ -1,0 +1,15 @@
+@model MarketSelection
+@{ ViewData["Title"] = "Forecast unavailable"; }
+<div class="page-head">
+    <a asp-action="Index">Change market or stall</a>
+    <h1>@Markets.Find(Model.MarketId)?.Name</h1>
+    <p>@Model.Stall</p>
+</div>
+<section class="panel padded">
+    <h2>No upcoming forecast is available</h2>
+    <p>StallChoice could not refresh NOAA’s forecast, and the saved market days have passed.</p>
+    <div class="actions">
+        <a class="button" asp-action="Results" asp-route-marketId="@Model.MarketId" asp-route-stall="@Model.Stall" asp-route-archive="false">Retry live forecast</a>
+        <a asp-action="Results" asp-route-marketId="@Model.MarketId" asp-route-stall="@Model.Stall" asp-route-archive="true">Explore the dated archive</a>
+    </div>
+</section>

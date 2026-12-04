@@ -1,0 +1,80 @@
+* { box-sizing: border-box; }
+:root {
+    --text: #202923;
+    --muted: #525f58;
+    --green: #245740;
+    --line: #cbd4ce;
+    --pale: #f2f6f3;
+}
+body { margin: 0; background: white; color: var(--text); font: 16px/1.5 "Segoe UI", Arial, sans-serif; }
+.wrap { width: min(900px, calc(100% - 36px)); margin-inline: auto; }
+.mast { border-block-end: 1px solid var(--line); }
+.nav, .nav nav, .split, .actions, .estimate, .date-picker { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.nav, .split, .estimate { justify-content: space-between; }
+.nav { min-height: 60px; }
+.nav nav a { font-weight: 600; }
+.brand { font-weight: 740; font-size: 23px; letter-spacing: -.04em; text-decoration: none; }
+a { color: var(--green); text-underline-offset: 3px; }
+h1, h2, h3 { margin: 0; line-height: 1.22; overflow-wrap: anywhere; }
+h1 { font-size: clamp(30px, 4vw, 42px); letter-spacing: -.035em; }
+h2 { font-size: 23px; }
+h3 { font-size: 18px; margin-top: 22px; }
+p { margin: 8px 0 16px; }
+.page-head { margin: 32px 0 20px; }
+.page-head p, .hint, small { color: var(--muted); }
+.page-head a + h1 { margin-top: 10px; }
+.panel { background: white; border: 1px solid var(--line); border-radius: 8px; }
+.padded, .form-panel { padding: clamp(16px, 3vw, 24px); }
+.form-panel { max-width: 500px; }
+.wide, .reading, .recommendation { max-width: 690px; }
+.reading { margin-block: 26px; }
+.reading h2 { margin-top: 16px; }
+.reading h2:first-child { margin-top: 0; }
+.footer { margin-top: 40px; padding: 15px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.button { display: inline-block; background: var(--green); color: white; border: 1px solid var(--green); border-radius: 5px; padding: 9px 15px; cursor: pointer; font: 600 15px/1.45 "Segoe UI", Arial, sans-serif; text-decoration: none; }
+.button:hover { filter: brightness(.92); }
+.button.secondary { background: white; color: var(--green); border-color: var(--line); }
+label, .section-label, .kicker { display: block; font-size: 14px; font-weight: 600; }
+label { margin: 14px 0 5px; }
+.form-panel > label:first-of-type, .date-picker label, .filters label { margin-top: 0; }
+input, select, textarea { width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid #909f96; border-radius: 4px; background: white; color: var(--text); font: inherit; }
+textarea { resize: vertical; }
+.check { display: flex; align-items: center; gap: 8px; margin: 16px 0; font-weight: 400; }
+.check input { width: auto; accent-color: var(--green); }
+.date-picker { align-items: end; margin-bottom: 18px; }
+.date-picker select { min-width: 200px; }
+.recommendation { border-left: 3px solid var(--green); }
+.section-label, .kicker { color: var(--muted); margin-bottom: 5px; }
+.forecast p { margin: 5px 0; }
+.hint, small { font-size: 14px; }
+.grid, .numbers, .filters { display: grid; gap: 16px; }
+.grid { grid-template-columns: 1.15fr 1fr; }
+.numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.filters { grid-template-columns: 2fr 1fr auto auto; align-items: end; padding: 16px; }
+.filters > a { align-self: end; padding: 9px 0; }
+.context, .estimate, .notice { padding: 12px 14px; border-radius: 4px; background: var(--pale); }
+.notice, .estimate, .actions { margin: 16px 0; }
+.context small, .estimate small, td small { display: block; }
+.estimate output { font-size: 22px; font-weight: 600; }
+.danger { background: #903b35; border-color: #903b35; }
+.danger-link, .validation { color: #903b35; }
+.validation:empty, .validation-summary-valid { display: none; }
+.notes { white-space: pre-wrap; overflow-wrap: anywhere; }
+.table-scroll { overflow-x: auto; margin-top: 18px; }
+table { width: 100%; border-collapse: collapse; }
+caption, td, th { text-align: left; }
+caption { padding-bottom: 8px; }
+td, th { border-bottom: 1px solid var(--line); padding: 10px; }
+th { background: var(--pale); font-size: 14px; }
+.empty { padding: 20px 0; }
+dl div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+dd { margin: 0; }
+:focus-visible { outline: 3px solid #756021; outline-offset: 3px; }
+@media (max-width: 650px) {
+    .grid, .filters { grid-template-columns: 1fr; }
+    .filters { gap: 8px; }
+    .numbers { grid-template-columns: 1fr; gap: 0; }
+    .nav { gap: 10px; padding-block: 10px; }
+    .page-head { margin-top: 23px; }
+}
+
